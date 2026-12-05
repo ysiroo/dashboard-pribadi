@@ -15,68 +15,76 @@
 </head>
 <body class="bg-[#141414] text-white antialiased selection:bg-[#E50914] selection:text-white">
 
-  <!-- Admin Status Bar (Muncul saat login) -->
-  <div id="admin-bar" class="hidden bg-emerald-700 text-white text-sm px-6 py-2 flex justify-between items-center sticky top-0 z-50 shadow-lg">
-    <div class="flex items-center gap-2">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
-      <span class="font-semibold">Mode Admin Aktif</span>
+  <!-- Wrapper Atas agar Admin Bar & Navbar tidak saling menumpuk -->
+  <div id="top-header-wrapper" class="fixed top-0 left-0 w-full z-40 transition-all duration-300">
+    <!-- Admin Status Bar (Muncul saat login) -->
+    <div id="admin-bar" class="hidden bg-emerald-700/95 backdrop-blur-sm text-white text-xs sm:text-sm px-4 sm:px-12 py-2 flex justify-between items-center shadow-md border-b border-emerald-500/30">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+        <span class="font-semibold">Mode Admin Aktif</span>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openFormModal()" class="bg-white text-emerald-950 font-bold px-2.5 sm:px-3 py-1 rounded hover:bg-gray-100 transition text-xs">
+          <i class="fa-solid fa-plus mr-1"></i> Tambah Web
+        </button>
+        <button onclick="logoutAdmin()" class="bg-emerald-950/70 hover:bg-emerald-950 px-2.5 sm:px-3 py-1 rounded text-xs transition">
+          Logout
+        </button>
+      </div>
     </div>
-    <div class="flex items-center gap-3">
-      <button onclick="openFormModal()" class="bg-white text-emerald-900 font-bold px-3 py-1 rounded hover:bg-gray-100 transition text-xs">
-        <i class="fa-solid fa-plus mr-1"></i> Tambah Web
-      </button>
-      <button onclick="logoutAdmin()" class="bg-emerald-900/60 hover:bg-emerald-900 px-3 py-1 rounded text-xs transition">
-        Logout
-      </button>
-    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="w-full px-4 sm:px-12 py-3.5 flex justify-between items-center gap-3 bg-gradient-to-b from-black/85 via-black/40 to-transparent transition-colors duration-300">
+      <div class="flex items-center gap-5 lg:gap-8 min-w-0">
+        <a href="#" onclick="resetFilter()" class="text-[#E50914] font-extrabold text-xl sm:text-2xl tracking-wider uppercase shrink-0">
+          WEBFLIX
+        </a>
+        <div id="category-nav" class="hidden md:flex items-center gap-5 text-sm text-gray-300 overflow-x-auto no-scrollbar">
+          <!-- Kategori dinamis akan dirender di sini -->
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Search Input -->
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+          <input type="text" id="search-input" placeholder="Cari aplikasi..."
+            class="bg-black/65 border border-gray-700/90 focus:border-white text-xs sm:text-sm rounded-full pl-8 pr-3 sm:pr-4 py-1.5 w-32 sm:w-56 transition-all focus:outline-none">
+        </div>
+        <!-- Tombol Mode Admin -->
+        <button id="admin-toggle-btn" onclick="openLoginModal()" title="Mode Admin"
+          class="text-gray-300 hover:text-white bg-black/40 hover:bg-black/70 border border-white/10 rounded-full w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center transition">
+          <i class="fa-solid fa-lock text-xs sm:text-sm"></i>
+        </button>
+      </div>
+    </nav>
   </div>
 
-  <!-- Navbar -->
-  <nav id="navbar" class="fixed w-full z-40 transition-colors duration-300 px-6 md:px-12 py-4 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent">
-    <div class="flex items-center gap-8">
-      <a href="#" onclick="resetFilter()" class="text-[#E50914] font-extrabold text-2xl tracking-wider uppercase">WEBFLIX</a>
-      <div id="category-nav" class="hidden md:flex gap-5 text-sm text-gray-300">
-        <!-- Kategori dinamis akan dirender di sini -->
-      </div>
-    </div>
-
-    <div class="flex items-center gap-4">
-      <!-- Search Input -->
-      <div class="relative">
-        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-        <input type="text" id="search-input" placeholder="Cari aplikasi..." 
-          class="bg-black/60 border border-gray-700 focus:border-white text-sm rounded-full pl-8 pr-4 py-1.5 w-36 sm:w-56 transition-all focus:outline-none">
-      </div>
-      <!-- Tombol Mode Admin -->
-      <button id="admin-toggle-btn" onclick="openLoginModal()" title="Mode Admin" class="text-gray-400 hover:text-white transition p-2">
-        <i class="fa-solid fa-lock"></i>
-      </button>
-    </div>
-  </nav>
-
   <!-- Hero Banner (Aplikasi Unggulan) -->
-  <header id="hero-section" class="relative h-[70vh] md:h-[80vh] w-full flex items-end pb-16 md:pb-24 px-6 md:px-12 overflow-hidden">
-    <img id="hero-bg" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop" alt="Hero Background" 
-      class="absolute inset-0 w-full h-full object-cover object-center opacity-60 transition-all duration-700">
+  <header id="hero-section" class="relative min-h-[500px] h-[64vh] sm:h-[70vh] lg:h-[74vh] w-full flex items-end pb-12 sm:pb-20 pt-24 px-4 sm:px-12 overflow-hidden">
+    <img id="hero-bg" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop" alt="Hero Background"
+      class="absolute inset-0 w-full h-full object-cover object-top opacity-55 transition-all duration-700">
     <!-- Gradient Overlay ala Netflix -->
-    <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/60 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/45 to-black/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#141414]/95 via-[#141414]/65 to-transparent"></div>
 
-    <div class="relative z-10 max-w-2xl space-y-4">
-      <span id="hero-badge" class="inline-block bg-[#E50914] text-white text-xs font-bold px-2.5 py-1 rounded tracking-wider uppercase">
+    <div class="relative z-10 max-w-2xl space-y-3 sm:space-y-4">
+      <span id="hero-badge" class="inline-block bg-[#E50914] text-white text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded tracking-wider uppercase shadow">
         ★ Aplikasi Unggulan
       </span>
-      <h1 id="hero-title" class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
+      <h1 id="hero-title" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
         Memuat Dashboard...
       </h1>
-      <p id="hero-desc" class="text-gray-300 text-sm md:text-base line-clamp-3 leading-relaxed">
+      <p id="hero-desc" class="text-gray-200 text-xs sm:text-sm lg:text-base line-clamp-3 leading-relaxed max-w-xl">
         Menghubungkan ke database aplikasi pribadi Anda.
       </p>
-      <div class="pt-2 flex flex-wrap gap-3">
-        <a id="hero-open-btn" href="#" target="_blank" class="bg-white text-black font-bold px-6 py-2.5 rounded flex items-center gap-2 hover:bg-white/85 transition">
+      <div class="pt-2 flex flex-wrap gap-2.5 sm:gap-3">
+        <a id="hero-open-btn" href="#" target="_blank" rel="noopener noreferrer"
+          class="bg-white text-black font-bold px-4 sm:px-6 py-2 sm:py-2.5 rounded text-xs sm:text-sm flex items-center gap-2 hover:bg-white/85 transition shadow">
           <i class="fa-solid fa-play"></i> Buka Aplikasi
         </a>
-        <button id="hero-info-btn" class="bg-gray-500/40 backdrop-blur-sm text-white font-semibold px-6 py-2.5 rounded flex items-center gap-2 hover:bg-gray-500/60 transition">
+        <button id="hero-info-btn"
+          class="bg-gray-600/50 backdrop-blur-sm border border-white/15 text-white font-semibold px-4 sm:px-6 py-2 sm:py-2.5 rounded text-xs sm:text-sm flex items-center gap-2 hover:bg-gray-600/70 transition">
           <i class="fa-solid fa-circle-info"></i> Detail Info
         </button>
       </div>
@@ -84,21 +92,21 @@
   </header>
 
   <!-- Konten Utama: Daftar Baris Kategori -->
-  <main id="rows-container" class="relative z-20 -mt-8 pb-20 space-y-10 px-6 md:px-12">
+  <main id="rows-container" class="relative z-20 -mt-4 sm:-mt-6 pb-20 space-y-8 sm:space-y-10 px-4 sm:px-12">
     <!-- Baris kartu web akan dirender oleh app.js -->
   </main>
 
   <!-- MODAL 1: Detail Aplikasi -->
   <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#181818] border border-gray-800 rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
-      <div class="relative h-64 sm:h-80 bg-black">
-        <img id="modal-img" src="" alt="Preview" class="w-full h-full object-cover">
+      <div class="relative h-60 sm:h-80 bg-black">
+        <img id="modal-img" src="" alt="Preview" class="w-full h-full object-cover object-top">
         <div class="absolute inset-0 bg-gradient-to-t from-[#181818] via-transparent to-transparent"></div>
         <button onclick="closeModal('detail-modal')" class="absolute top-4 right-4 bg-black/70 hover:bg-black text-white w-9 h-9 rounded-full flex items-center justify-center transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <div class="p-6 sm:p-8 -mt-12 relative z-10 space-y-4">
+      <div class="p-5 sm:p-8 -mt-12 relative z-10 space-y-4">
         <div class="flex items-center gap-3">
           <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-[#E50914] bg-[#E50914]/10 border border-[#E50914]/30 px-2.5 py-0.5 rounded">Kategori</span>
           <span id="modal-date" class="text-xs text-gray-400"></span>
@@ -107,7 +115,7 @@
         <p id="modal-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed whitespace-pre-line">Deskripsi lengkap...</p>
         <div class="pt-4 flex justify-end gap-3 border-t border-gray-800">
           <button onclick="closeModal('detail-modal')" class="px-5 py-2.5 rounded text-sm text-gray-300 hover:text-white">Tutup</button>
-          <a id="modal-link" href="#" target="_blank" class="bg-[#E50914] hover:bg-[#b80710] text-white font-bold px-6 py-2.5 rounded text-sm flex items-center gap-2 transition">
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-[#E50914] hover:bg-[#b80710] text-white font-bold px-6 py-2.5 rounded text-sm flex items-center gap-2 transition">
             Kunjungi Web <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
           </a>
         </div>
@@ -117,7 +125,7 @@
 
   <!-- MODAL 2: Login Admin -->
   <div id="login-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#181818] border border-gray-800 rounded-xl max-w-sm w-full p-6 space-y-5 shadow-2xl">
+    <div class="bg-[#181818] border border-gray-800 rounded-xl max-w-sm w-full p-6 space-y-5 shadow-2xl animate-fade-in">
       <div class="flex justify-between items-center">
         <h3 class="text-lg font-bold"><i class="fa-solid fa-shield-halved text-[#E50914] mr-2"></i>Login Admin</h3>
         <button onclick="closeModal('login-modal')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
@@ -141,7 +149,7 @@
 
   <!-- MODAL 3: Form Tambah / Edit Web (Admin) -->
   <div id="form-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#181818] border border-gray-800 rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl my-8">
+    <div class="bg-[#181818] border border-gray-800 rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl my-8 animate-fade-in">
       <div class="flex justify-between items-center border-b border-gray-800 pb-3">
         <h3 id="form-modal-title" class="text-lg font-bold">Tambah Aplikasi Web</h3>
         <button onclick="closeModal('form-modal')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
@@ -169,8 +177,14 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs text-gray-400 mb-1">URL Gambar Thumbnail (Rasio 16:9 disarankan)</label>
-          <input type="url" id="input-thumbnail" placeholder="https://..." class="w-full bg-[#252525] border border-gray-700 rounded px-3 py-2 focus:border-white focus:outline-none">
+          <label class="block text-xs text-gray-400 mb-1">Link Gambar Google Drive (atau URL Gambar)</label>
+          <input type="url" id="input-thumbnail" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" class="w-full bg-[#252525] border border-gray-700 rounded px-3 py-2 focus:border-white focus:outline-none">
+          <p class="text-[11px] text-gray-400 mt-1">
+            Pastikan file/folder di Google Drive berstatus <strong>Siapa saja yang memiliki link (Viewer)</strong>. Link otomatis dikonversi ke format <code>lh3</code>.
+          </p>
+          <div id="thumb-preview-box" class="hidden mt-2">
+            <img id="thumb-preview-img" src="" alt="Preview Thumbnail" class="w-full h-36 object-cover object-top rounded border border-gray-700">
+          </div>
         </div>
         <div>
           <label class="block text-xs text-gray-400 mb-1">Deskripsi</label>
