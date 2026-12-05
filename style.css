@@ -1,6 +1,7 @@
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
   overflow-x: hidden;
+  background-color: #141414;
 }
 
 /* Menyembunyikan scrollbar horizontal tapi tetap bisa di-scroll */
@@ -12,15 +13,16 @@ body {
   scrollbar-width: none;
 }
 
-/* Efek Hover Kartu ala Netflix */
-.netflix-card {
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
-}
-
-.netflix-card:hover {
-  transform: scale(1.06);
-  z-index: 20;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.75);
+/* Efek Hover Kartu ala Netflix (hanya aktif di perangkat yang mendukung hover) */
+@media (hover: hover) {
+  .netflix-card {
+    transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.28s ease;
+  }
+  .netflix-card:hover {
+    transform: scale(1.05);
+    z-index: 20;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.8);
+  }
 }
 
 /* Animasi Modal */
