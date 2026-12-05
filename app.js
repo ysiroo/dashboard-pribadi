@@ -1,8 +1,8 @@
 // ==========================================
 // KONFIGURASI SUPABASE (GANTI DENGAN MILIK ANDA)
 // ==========================================
-const SUPABASE_URL = 'https://MASUKKAN-PROJECT-URL-ANDA.supabase.co';
-const SUPABASE_ANON_KEY = 'MASUKKAN-ANON-PUBLIC-KEY-ANDA';
+const SUPABASE_URL = 'https://ehpjvmjkwkoulermtesu.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVocGp2bWprd2tvdWxlcm10ZXN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NzU3MzYsImV4cCI6MjExMjA1MTczNn0.KDdlW1fdB4i6cw8RX7ce4BOR_fyBHoq2h5mHaQfSlrw';
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
